@@ -142,6 +142,13 @@ A second, private set of answer keys is kept outside this repository, so the sco
 command (`securenetes bench <set>`, task N3) is Go, in the core. The targets themselves are third-party applications
 in whatever language they are written in, run only inside the mirror.
 
+From the founder's language table (the rows that touch this repository; Go is the binary):
+
+| Language | Where | Never |
+|---|---|---|
+| **YAML / KQL / SPL / EQL** | rules, packs, SIEM content | — |
+| **Go** | the binary, the `/v1` server, Enterprise, CI gates, the microVM tier | — |
+
 ## 🧪 Build and check
 
 ```sh
