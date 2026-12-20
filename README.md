@@ -10,39 +10,13 @@
 [![Language: YAML + manifests](https://img.shields.io/badge/language-YAML_+_manifests-0b7a65)](#-language-locked)
 [![Core task: N3](https://img.shields.io/badge/core_task-N3_quality_gate-07090a)](https://github.com/Ideolect/Securenetes)
 
-**[Why](#-why-this-repository-exists)** · **[Where it sits](#-where-it-sits-in-the-nine-repositories)** · **[Rules](#-rules-for-a-set-what-makes-it-elite)** · **[Build and check](#-build-and-check)** · **[For agents](#-for-ai-agents-and-contributors)** · **[Status](#-status)**
+**[Where it sits](#-where-it-sits-in-the-nine-repositories)** · **[End state](#-end-state-from-the-master-roadmap)** · **[Master plan](#-every-task-the-master-roadmap-gives-this-repository)** · **[Why](#-why-this-repository-exists)** · **[Rules](#-rules-for-a-set-what-makes-it-elite)** · **[Build and check](#-build-and-check)** · **[For agents](#-for-ai-agents-and-contributors)** · **[Status](#-status)**
 
 </div>
 
 > [!TIP]
 > **SOLUTION:** a claim like "finds more and proves more" is worth nothing without a measurement anyone can repeat.
 > This repository is that measurement: start a target in the mirror, run Securenetes, compare with the answer key.
-
-## 🎯 Why this repository exists
-
-Securenetes wins on **proof**: a finding counts only when an attack worked on the mirror, and a heal only when the
-re-attack fails. The benchmark turns that into numbers that go up or down on every core pull request. Until a set
-has run, Securenetes' recall and precision are **NOT RUN**, and every Securenetes page says so.
-
-| Metric | Meaning | Gate in the core (N3) |
-|---|---|---|
-| recall | proven bugs found / bugs in the answer key | must not drop |
-| precision | findings that match a key entry / all findings | must not drop |
-| false-positive rate | unmatched findings / all findings | must not rise |
-| heal rate | key bugs that ended in a proven heal, jail or plan | must not drop |
-| cost per proven finding | wall-clock and model spend / proven findings | reported |
-
-```mermaid
-flowchart LR
-  B["securenetes-bench<br/>pinned commit"] --> T["start target in the mirror<br/>(images pinned by digest)"]
-  T --> S["securenetes deep / ultra"]
-  S --> M["match findings to answers.yaml<br/>class + where"]
-  M --> N["recall · precision · FPR · heal rate · cost"]
-  N --> G["core CI gate (N3)"]
-  K["private answer keys<br/>(not in this repository)"] -.-> M
-```
-
-A second, private set of answer keys is kept outside this repository, so the score cannot be tuned to the test.
 
 ## 🌐 Where it sits in the nine repositories
 
@@ -81,6 +55,65 @@ flowchart LR
 | [securenetes-guard](https://github.com/Ideolect/securenetes-guard) | browser data guard, local only | recognisers from the core (T72); policy over `/v1` (T05) |
 | [.github](https://github.com/Ideolect/.github) | org profile, security policy, templates | all repositories |
 | securenetes-enterprise · securenetes-ops · Ideolect-Starategy | internal: hosted server, deploy config, strategy | see the core's [`docs/REPOS.md`](https://github.com/Ideolect/Securenetes/blob/main/docs/REPOS.md) |
+
+## 🎯 End state (from the master roadmap)
+
+When the plan is done, **every Securenetes claim is a number from this repository**: proven answer keys for a web
+app (BENCH.1), an API with IDOR/BOLA/SSRF (BENCH.2) and Kubernetes escapes (BENCH.3), private keys kept outside the
+repository so the score cannot be tuned (BENCH.4), and `securenetes bench <set>` with its core CI gate (BENCH.5).
+The MVP exit gate needs N3 to publish recall, precision, false-positive rate, heal rate and cost on at least two sets
+in CI; Shadow Mode (SH) and the Horizon 3 autonomous investigator are judged against SOC answer keys kept here too.
+
+## 📍 Every task the master roadmap gives this repository
+
+From the master roadmap v1.0 (2026-12-20), with each step's real state on `main`. Related core tasks that this repository depends on are listed with it.
+
+<!-- master:begin (generated from the master roadmap v1.0, 2026-12-20; regenerate, do not hand-edit) -->
+**3 task groups · 16 steps:** ✅ 0 done · 🟡 0 partly built · ⬜ 16 to do · ⏸️ 0 later · ❓ 0 proposed
+
+Legend: ✅ done on `main` · 🟡 partly built on `main` · ⬜ not started · ⏸️ later, needs the founder's yes first · ❓ proposed, needs the founder's yes. Nothing below 🟡 is shipped.
+
+#### Horizon 1 — MVP
+
+> A stranger installs Securenetes, points it at their own infrastructure, and watches it prove a real multi-step attack, heal it with signed evidence, and catch and contain a live attack on a real cluster; a 14-day Shadow Mode pilot shows a CISO what it caught and proved.
+
+<details><summary><b>3 task groups</b> · ✅ 0 · 🟡 0 · ⬜ 16 · ⏸️ 0 · ❓ 0</summary>
+
+| ID | Task | Status | Language (locked) | Steps |
+|---|---|---|---|---|
+| `N3` | Measured quality gate for everything: benchmark sets, precision and recall, cost, release gate | To do | Go | ⬜ `N3.1` Answer-key benchmark sets (pinned images and fixtures, licences recorded, under bench/): web and API apps …<br>⬜ `N3.2` Runner. securenetes bench [--set web\|host\|net\|k8s\|code\|cloud\|data\|ai] [--model M] [--budget $] runs the …<br>⬜ `N3.3` Scores per release, stored as JSON in docs/bench/<version>.json: recall per class, precision (proven ÷ …<br>⬜ `N3.4` Gate. On a release tag, the core set runs; the release fails if recall on any class drops by more than 5 …<br>⬜ `N3.5` Tuning loop. Prompts, tool choice, step budgets, parallelism and scanner selection are tuned against the …<br>⬜ `N3.6` The "no weaker model when the budget runs out" rule stays enforced and tested. |
+| `BENCH` | securenetes-bench | To do | YAML answer keys + Docker Compose / Kubernetes manifests | ⬜ `BENCH.1` Web app set<br>⬜ `BENCH.2` API set<br>⬜ `BENCH.3` Kubernetes set<br>⬜ `BENCH.4` Private answer keys<br>⬜ `BENCH.5` Scoring command and CI gate |
+| `SH` | Shadow Mode: 14-day observe-only pilot, every catch proven on the mirror | To do | Go (agent, replay); YAML (detection packs) | ⬜ `SH.1` Observe-only switch<br>⬜ `SH.2` Attack trace capture and deterministic replay<br>⬜ `SH.3` Three detection packs<br>⬜ `SH.4` 14-day pilot report<br>⬜ `SH.5` SOC benchmark set |
+
+</details>
+
+<!-- master:end -->
+
+## 🎯 Why this repository exists
+
+Securenetes wins on **proof**: a finding counts only when an attack worked on the mirror, and a heal only when the
+re-attack fails. The benchmark turns that into numbers that go up or down on every core pull request. Until a set
+has run, Securenetes' recall and precision are **NOT RUN**, and every Securenetes page says so.
+
+| Metric | Meaning | Gate in the core (N3) |
+|---|---|---|
+| recall | proven bugs found / bugs in the answer key | must not drop |
+| precision | findings that match a key entry / all findings | must not drop |
+| false-positive rate | unmatched findings / all findings | must not rise |
+| heal rate | key bugs that ended in a proven heal, jail or plan | must not drop |
+| cost per proven finding | wall-clock and model spend / proven findings | reported |
+
+```mermaid
+flowchart LR
+  B["securenetes-bench<br/>pinned commit"] --> T["start target in the mirror<br/>(images pinned by digest)"]
+  T --> S["securenetes deep / ultra"]
+  S --> M["match findings to answers.yaml<br/>class + where"]
+  M --> N["recall · precision · FPR · heal rate · cost"]
+  N --> G["core CI gate (N3)"]
+  K["private answer keys<br/>(not in this repository)"] -.-> M
+```
+
+A second, private set of answer keys is kept outside this repository, so the score cannot be tuned to the test.
 
 ## 📁 Layout
 
