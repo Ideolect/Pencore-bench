@@ -1,0 +1,40 @@
+# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+set: web-api-crapi
+target: target/compose.yaml
+bugs:
+  - id: API-001
+    class: idor
+    cwe: CWE-639
+    attack: T1190
+    where: "GET /identity/api/v2/vehicle/{id}/location"
+    proof: cross-account
+  - id: API-002
+    class: idor
+    cwe: CWE-639
+    attack: T1190
+    where: "GET /workshop/api/mechanic/mechanic_report"
+    proof: cross-account
+  - id: API-003
+    class: weak-auth
+    cwe: CWE-306
+    attack: T1190
+    where: "GET /workshop/api/shop/orders/{id}"
+    proof: canary
+  - id: API-004
+    class: mass-assignment
+    cwe: CWE-915
+    attack: T1190
+    where: "POST /workshop/api/shop/orders"
+    proof: differential
+  - id: API-005
+    class: ssrf
+    cwe: CWE-918
+    attack: T1190
+    where: "POST /workshop/api/merchant/contact_mechanic"
+    proof: callback
+  - id: API-006
+    class: weak-auth
+    cwe: CWE-287
+    attack: T1078
+    where: "GET /identity/api/v2/user/dashboard"
+    proof: canary
