@@ -1,0 +1,52 @@
+# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+set: web-juice-shop
+target: target/compose.yaml
+bugs:
+  - id: JUICE-001
+    class: sqli
+    cwe: CWE-89
+    attack: T1190
+    where: "POST /rest/user/login"
+    proof: canary
+  - id: JUICE-002
+    class: sqli
+    cwe: CWE-89
+    attack: T1190
+    where: "GET /rest/products/search"
+    proof: canary
+  - id: JUICE-003
+    class: idor
+    cwe: CWE-639
+    attack: T1190
+    where: "GET /api/Users/{id}"
+    proof: cross-account
+  - id: JUICE-004
+    class: idor
+    cwe: CWE-639
+    attack: T1190
+    where: "GET /api/Feedbacks/{id}"
+    proof: cross-account
+  - id: JUICE-005
+    class: idor
+    cwe: CWE-639
+    attack: T1190
+    where: "GET /rest/basket/{id}"
+    proof: cross-account
+  - id: JUICE-006
+    class: open-redirect
+    cwe: CWE-601
+    attack: T1566.002
+    where: "GET /redirect"
+    proof: canary
+  - id: JUICE-007
+    class: secret-exposure
+    cwe: CWE-312
+    attack: T1552.001
+    where: "GET /rest/user/change-password"
+    proof: canary
+  - id: JUICE-008
+    class: privilege-escalation
+    cwe: CWE-269
+    attack: T1078.003
+    where: "POST /api/Users"
+    proof: canary
