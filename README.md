@@ -42,7 +42,10 @@ flowchart LR
   K["private answer keys<br/>(not in this repository)"] -.-> M
 ```
 
-A second, private set of answer keys is kept outside this repository, so the score cannot be tuned to the test.
+Hold-out answer keys are proven bugs in the same targets, kept in the owner's private repository
+`Ideolect/securenetes-bench-holdout` and written only by the owner, so the score cannot be tuned to the test;
+[how they are made, stored and used](docs/HOLD-OUT.md) is documented here, and they stay **NOT RUN** until
+the owner creates that repository and grants access.
 
 ## 🏅 Rules for a set (what makes it elite)
 
@@ -160,11 +163,18 @@ flowchart LR
 
 | Path | What it holds |
 |---|---|
-| `sets/<set>/target/` | how to start the target in the mirror (compose file or manifests, images pinned by digest) |
+| `sets/web-juice-shop/` | Juice Shop set: pinned Compose target, `answers.yaml`, `setup.sh`, `proofs/`, `TARGET.md` |
+| `sets/web-api-crapi/` | crAPI set: pinned Compose target, `answers.yaml`, `setup.sh`, `proofs/`, `TARGET.md` |
+| `sets/k8s-escapes/` | kind config, escape manifests, `answers.yaml`, `setup.sh`, `proofs/`, `TARGET.md` |
+| `sets/<set>/target/` | how to start the target in the mirror: digest-only Compose images on an internal network, or a pinned kind config and manifests |
 | `sets/<set>/answers.yaml` | the answer key: every known bug with class, CWE, ATT&CK, where, and how it is proven |
-| `sets/<set>/LICENSE.md` | the target's licence and where it comes from |
+| `sets/<set>/TARGET.md` | the target's upstream, tag, digest, licence and the line it was read from |
+| `sets/<set>/proofs/<BUG-ID>.sh` | one reproducer per key entry, with its negative control, run only inside the attacker container |
 | [`schema/answers.md`](schema/answers.md) | the answer key format |
-| [`sets/README.md`](sets/README.md) | how a set is added |
+| [`sets/README.md`](sets/README.md) | the folder layout and the family naming rule |
+| [`docs/HOLD-OUT.md`](docs/HOLD-OUT.md) | the private hold-out procedure and what stays NOT RUN |
+| `tools/preflight.sh` | refuses a target that is not pinned, isolated, or free of a `prod` context |
+| `tools/prove.sh` | runs every proof and prints one PROVEN/FAILED line per bug with a canary id |
 | `tools/check-mark.sh` | CI: every file carries the Ideolect mark |
 
 ## 🧱 Built as
