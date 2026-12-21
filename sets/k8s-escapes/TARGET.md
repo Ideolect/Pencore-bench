@@ -7,7 +7,9 @@
 | kind | `v0.30.0`, pinned release binary; node `kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a` (kind's release notes pin this digest) |
 | Cluster / context | `sn-bench-k8s` / `kind-sn-bench-k8s`; one control-plane node; no ingress; the context never contains `prod` |
 | Licences | kind Apache-2.0, read 2026-12-21 at tag `v0.30.0`: `LICENSE` line 1 "Apache License", line 2 "Version 2.0". Core examples Apache-2.0 with the core repository. Proof image `curlimages/curl:8.11.1@sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69` (MIT, upstream curl licence) |
-| Approved | Owner answer in `ANSWERS.md`: k8s = yes, kind v0.30.0 (2026-12-21) |
+| Approved | Owner decisions recorded in `QUESTIONS.md`: k8s = yes, kind v0.30.0 (2026-12-21) |
+
+The node image digest was re-read from the Docker Hub tag API on 2026-12-21 and matches `target/kind.yaml`.
 
 ## Manifests
 

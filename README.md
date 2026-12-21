@@ -43,7 +43,7 @@ flowchart LR
 ```
 
 Hold-out answer keys are proven bugs in the same targets, kept in the owner's private repository
-`Ideolect/securenetes-bench-holdout` and written only by the owner, so the score cannot be tuned to the test;
+`Ideolect/securenetes-holdout` and written only by the owner, so the score cannot be tuned to the test;
 [how they are made, stored and used](docs/HOLD-OUT.md) is documented here, and they stay **NOT RUN** until
 the owner creates that repository and grants access.
 

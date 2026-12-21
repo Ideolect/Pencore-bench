@@ -6,13 +6,13 @@ kept out of every public file, and written only by the owner (or a person the ow
 
 ## Place and access
 
-- Private repository: `Ideolect/securenetes-bench-holdout`, created and owned by the founder. The public
-  `securenetes-bench` repository, its issues, PRs and CI logs never contain a hold-out entry, a hint of one,
-  or its count.
+- Private repository: `Ideolect/securenetes-holdout`, named by the owner on 2026-12-21, created and owned by
+  the owner. The public `securenetes-bench` repository, its issues, PRs and CI logs never contain a hold-out
+  entry, a hint of one, or its count.
 - Only the owner writes entries. Contributors and agents do not see or copy them. Access is granted by the
   owner, not requested in a public issue.
-- Until the owner creates the private repository and grants access: **NOT RUN**. No public CI job tries to
-  fetch it and no public workflow has a credential for it.
+- The repository did not exist on 2026-12-21. Until the owner creates it and grants access: **NOT RUN**. No
+  public CI job tries to fetch it and no public workflow has a credential for it.
 
 ## Format
 

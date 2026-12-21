@@ -7,9 +7,10 @@
 | Release | `v20.5.0`, commit `ab1f9935be5aaaaab0e9f9cfe5daf6f237764f23` |
 | Image | `bkimminich/juice-shop@sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09` |
 | Licence | MIT, read 2026-12-21 at tag `v20.5.0`: `LICENSE` lines 3-20 (permission grant at line 3); `README.md:242` "MIT license"; `package.json` `"license": "MIT"` |
-| Approved | Owner answer in `ANSWERS.md`: web = yes, Juice Shop v20.5.0 (2026-12-21) |
+| Approved | Owner decisions recorded in `QUESTIONS.md`: web = yes, Juice Shop v20.5.0 (2026-12-21) |
 
-The target image is referenced by digest only. `target/compose.yaml` has one `internal: true` network and no
+The digest was re-read from the Docker Hub tag API on 2026-12-21 and matches the registry, `TARGET.md` and
+`target/compose.yaml`. The target image is referenced by digest only. `target/compose.yaml` has one `internal: true` network and no
 `ports:`; the attacker container (`curlimages/curl@sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69`)
 is the only proof environment. The pinned attacker image is MIT (curl licence, image metadata); no licence file
 is published at that image tag, so the upstream curl licence is the citation.

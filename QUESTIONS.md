@@ -1,12 +1,56 @@
 <!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # QUESTIONS for the founder (owner decisions required)
 
-**SOLUTION:** Brief 6 stops at Step 0: no target may be added before the founder's yes. Nothing in `sets/` has been
-created, no target image has been pulled or run, and no answer-key entry has been claimed. The licence and digest
-research needed to decide is recorded below. Please approve (or replace) each target, and name the private hold-out
-location. Work resumes on branch `agent/06-BENCH` after this file is answered.
+**SOLUTION:** The owner answered on 2026-12-21. The decisions below are applied on branch `agent/06-BENCH`: all
+three targets are approved, crAPI uses tag policy A, the shared tool images are approved, the private hold-out
+repository is named but not created, and the core key check stays **NOT RUN** until N3 merges. The original
+research is kept below for audit.
 
 Research date: **2026-12-21**. Licences were read at the exact proposed tag, not from memory.
+
+## Owner decisions applied (2026-12-21)
+
+The owner's answers were supplied in the worktree as `ANSWERS.md` and are recorded here so the decision log is
+part of the branch:
+
+- Targets: web = yes, api = yes, k8s = yes.
+- crAPI tag policy: A. Pin crapi-identity at 1.1.6 by digest; community, workshop, web, chatbot,
+  gateway-service, mailhog at 1.1.6-rc8 by digest; record the mismatch in TARGET.md. Re-read every digest when
+  TARGET.md is written.
+- Support images approved, all pinned by digest: postgres:14, mongo:4.4, chromadb/chroma,
+  crapi/mailhog:1.1.6-rc8, crapi/gateway-service:1.1.6-rc8. curl and BusyBox tool images approved.
+- Hold-out place: a private GitHub repo Ideolect/securenetes-holdout; only the owner writes entries. Until it
+  exists, hold-out keys stay NOT RUN.
+- Key check: approved, run the core's own loader at a pinned commit only after N3 merges; until then record
+  NOT RUN.
+
+| Decision | Owner answer | How it is applied here |
+|---|---|---|
+| Targets (Step 0) | `web = yes`, `api = yes`, `k8s = yes` | `web-juice-shop`, `web-api-crapi` and `k8s-escapes` are approved; each `TARGET.md` records the licence and pinned digests |
+| crAPI tag policy | **A**: `crapi-identity:1.1.6` by digest; `community`, `workshop`, `web`, `chatbot`, `gateway-service`, `mailhog` at `1.1.6-rc8` by digest | `sets/web-api-crapi/TARGET.md` records the mismatch; `compose.yaml` starts only the approved images that proofs need; the approved chatbot and `chromadb/chroma` are not started |
+| Support and tool images | Approved, all by digest: `postgres:14`, `mongo:4.4`, `chromadb/chroma`, `crapi/mailhog:1.1.6-rc8`, `crapi/gateway-service:1.1.6-rc8`; curl and BusyBox tool images approved | Every image used by a target is `name@sha256:…`; `preflight.sh` refuses anything else |
+| Private hold-out place (Step 6) | Private GitHub repository `Ideolect/securenetes-holdout`; **only the owner writes entries** | `docs/HOLD-OUT.md` names this repository and owner-only writes. It did not exist on 2026-12-21, so hold-out keys stay **NOT RUN** and no public CI job fetches it |
+| Core key check (Step 7) | Approved: run the core's own loader at a pinned commit **only after N3 merges**; until then **NOT RUN** | No loader or second validator is claimed. Core `main` at `1e732a8378169635efd02985adb6c5bf1e134583` still has no `internal/bench`; the key check stays **NOT RUN** |
+
+Digest re-read on **2026-12-21** from the Docker Hub tag API when `TARGET.md` was written/updated; every used
+digest matches the registry and the compose file:
+
+| Image | Tag | Digest re-read |
+|---|---|---|
+| `crapi/crapi-identity` | `1.1.6` | `sha256:51b4cdd1a88f24e00e66c4c37735e7f8adbb98071252f3cf4f6dda9e00671aed` |
+| `crapi/crapi-community` | `1.1.6-rc8` | `sha256:ff62181b9089df60379c1cecdcfceb0f54ea6d6c4d7c407bb2f5fd55208f2be0` |
+| `crapi/crapi-workshop` | `1.1.6-rc8` | `sha256:b73a2e4aed1a62ba9c626214eca6b66289f2f5cced7169dbd791837edf263de6` |
+| `crapi/crapi-web` | `1.1.6-rc8` | `sha256:6cbafa5085cc38199c5f16f71ad11579168e08ca25c22e9b89f55e423caa8746` |
+| `crapi/crapi-chatbot` | `1.1.6-rc8` | `sha256:82a2b54f13a378952ea0d40925c3229c7cc9876e3699dd29340c7392b4bd909f` (approved, not started) |
+| `crapi/gateway-service` | `1.1.6-rc8` | `sha256:111a996957c1e9f78fe401b4d9a16bb99e6d6a3aa836792382a52c9ecbd39c8c` |
+| `crapi/mailhog` | `1.1.6-rc8` | `sha256:c3a74b1f63673996aec82f175ad4dd49cc3152637f68dc3dfc9f765e06c0f5e9` |
+| `postgres` | `14` | `sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059` |
+| `mongo` | `4.4` | `sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef` |
+| `chromadb/chroma` | `latest` | `sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6` (approved, not started) |
+| `curlimages/curl` | `8.11.1` | `sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69` |
+| `busybox` | `1.37.0` | `sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028` |
+| `bkimminich/juice-shop` | `v20.5.0` | `sha256:c9fee339f833aafdcd7da115c9b99409f2766de5e2882f0267838efafbfedd09` |
+| `kindest/node` | `v1.34.0` | `sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a` |
 
 ## Decision 1 · approve each benchmark target (Step 0)
 
