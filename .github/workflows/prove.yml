@@ -8,6 +8,7 @@ permissions:
   contents: read
 env:
   CHECKOUT: 3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  CORE_COMMIT: 3ad413ee7c884556664818c2763893f0184e299d # core main after N3+N2
 jobs:
   preflight:
     runs-on: ubuntu-latest
@@ -24,6 +25,36 @@ jobs:
           bash tools/preflight-test.sh
       - name: every tracked file carries the mark
         run: bash tools/check-mark.sh
+
+  keys:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Ideolect/Securenetes
+          ref: ${{ env.CORE_COMMIT }}
+          path: core
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: core/go.mod
+          cache: false
+      - name: key check control (valid loads; unknown class refused)
+        env:
+          CORE_COMMIT: ${{ env.CORE_COMMIT }}
+          CORE_REPO: ${{ github.workspace }}/core
+        run: bash tools/key-check-test.sh
+      - name: core loads every answer key (no target run)
+        env:
+          CORE_COMMIT: ${{ env.CORE_COMMIT }}
+        run: bash tools/key-check.sh "$GITHUB_WORKSPACE/core"
 
   web:
     needs: preflight

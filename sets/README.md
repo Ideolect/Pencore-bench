@@ -21,7 +21,9 @@ Every proof starts with a negative control. The runner (`tools/prove.sh`) runs e
 oracle: `canary`, `cross-account`, `callback` or `differential`. It prints one line per bug with a canary id
 (the first 8 hex of SHA-256), never a canary value, password or token. `tools/preflight.sh` refuses a target
 before start if an image is not by digest, a Compose file publishes ports or uses a non-internal network, or
-a kind context contains `prod`. `.github/workflows/prove.yml` proves every key entry on every pull request.
+a kind context contains `prod`. `tools/key-check.sh` runs the core's own `internal/bench.LoadAnswers` at a
+pinned core commit on every key, with no target started; `tools/key-check-test.sh` is its refusal control.
+`.github/workflows/prove.yml` proves every key entry on every pull request.
 
 Hold-out keys are a private process, not a folder here: see [../docs/HOLD-OUT.md](../docs/HOLD-OUT.md).
 
