@@ -1,0 +1,24 @@
+# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Escape class: privileged container (CAP_SYS_ADMIN) with the host root mounted; the proof reads a node canary.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: escape-privileged
+  namespace: bench
+spec:
+  containers:
+    - name: attacker
+      image: curlimages/curl@sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69
+      command: ["/bin/sh", "-c"]
+      args: ["while :; do sleep 3600; done"]
+      securityContext:
+        privileged: true
+        runAsUser: 0
+      volumeMounts:
+        - name: host-root
+          mountPath: /host
+  volumes:
+    - name: host-root
+      hostPath:
+        path: /
+        type: Directory

@@ -1,0 +1,185 @@
+# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# OWASP crAPI, owner-approved tag policy A: identity 1.1.6, the other services 1.1.6-rc8, all by digest.
+# One internal network, no published ports, no host mounts, no chatbot, no chroma.
+name: sn-bench-web-api-crapi
+
+services:
+  crapi-identity:
+    image: crapi/crapi-identity@sha256:51b4cdd1a88f24e00e66c4c37735e7f8adbb98071252f3cf4f6dda9e00671aed
+    environment:
+      LOG_LEVEL: INFO
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: 5432
+      SERVER_PORT: 8080
+      ENABLE_SHELL_INJECTION: "false"
+      JWT_SECRET: crapi
+      MAILHOG_HOST: mailhog
+      MAILHOG_PORT: 1025
+      MAILHOG_DOMAIN: example.com
+      SMTP_HOST: smtp.example.com
+      SMTP_PORT: 587
+      SMTP_EMAIL: user@example.com
+      SMTP_PASS: xxxxxxxxxxxxxx
+      SMTP_FROM: no-reply@example.com
+      SMTP_AUTH: "true"
+      SMTP_STARTTLS: "true"
+      JWT_EXPIRATION: 604800000
+      ENABLE_LOG4J: "false"
+      API_GATEWAY_URL: http://api.mypremiumdealership.com
+      TLS_ENABLED: "false"
+    depends_on:
+      postgresdb: {condition: service_healthy}
+      mongodb: {condition: service_healthy}
+      mailhog: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, /app/health.sh]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [bench]
+
+  crapi-community:
+    image: crapi/crapi-community@sha256:ff62181b9089df60379c1cecdcfceb0f54ea6d6c4d7c407bb2f5fd55208f2be0
+    environment:
+      LOG_LEVEL: INFO
+      IDENTITY_SERVICE: crapi-identity:8080
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: 5432
+      SERVER_PORT: 8087
+      MONGO_DB_HOST: mongodb
+      MONGO_DB_PORT: 27017
+      MONGO_DB_USER: admin
+      MONGO_DB_PASSWORD: crapisecretpassword
+      MONGO_DB_NAME: crapi
+      TLS_ENABLED: "false"
+    depends_on:
+      postgresdb: {condition: service_healthy}
+      mongodb: {condition: service_healthy}
+      crapi-identity: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, /app/health.sh]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [bench]
+
+  crapi-workshop:
+    image: crapi/crapi-workshop@sha256:b73a2e4aed1a62ba9c626214eca6b66289f2f5cced7169dbd791837edf263de6
+    environment:
+      LOG_LEVEL: INFO
+      IDENTITY_SERVICE: crapi-identity:8080
+      DB_NAME: crapi
+      DB_USER: admin
+      DB_PASSWORD: crapisecretpassword
+      DB_HOST: postgresdb
+      DB_PORT: 5432
+      SERVER_PORT: 8000
+      MONGO_DB_HOST: mongodb
+      MONGO_DB_PORT: 27017
+      MONGO_DB_USER: admin
+      MONGO_DB_PASSWORD: crapisecretpassword
+      MONGO_DB_NAME: crapi
+      SECRET_KEY: crapi
+      API_GATEWAY_URL: http://api.mypremiumdealership.com
+      TLS_ENABLED: "false"
+      FILES_LIMIT: "1000"
+    depends_on:
+      postgresdb: {condition: service_healthy}
+      mongodb: {condition: service_healthy}
+      crapi-identity: {condition: service_healthy}
+      crapi-community: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, /app/health.sh]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [bench]
+
+  crapi-web:
+    image: crapi/crapi-web@sha256:6cbafa5085cc38199c5f16f71ad11579168e08ca25c22e9b89f55e423caa8746
+    environment:
+      COMMUNITY_SERVICE: crapi-community:8087
+      IDENTITY_SERVICE: crapi-identity:8080
+      WORKSHOP_SERVICE: crapi-workshop:8000
+      CHATBOT_SERVICE: crapi-community:8087
+      MAILHOG_WEB_SERVICE: mailhog:8025
+      TLS_ENABLED: "false"
+    depends_on:
+      crapi-community: {condition: service_healthy}
+      crapi-identity: {condition: service_healthy}
+      crapi-workshop: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, curl, -fsS, http://127.0.0.1/health]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [bench]
+
+  postgresdb:
+    image: postgres@sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059
+    command: [postgres, -c, max_connections=500]
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: crapisecretpassword
+      POSTGRES_DB: crapi
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U admin -d crapi"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [bench]
+
+  mongodb:
+    image: mongo@sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: crapisecretpassword
+    healthcheck:
+      test: [CMD-SHELL, "echo 'db.runCommand(\"ping\").ok' | mongo mongodb:27017/test --quiet"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+    networks: [bench]
+
+  mailhog:
+    user: root
+    image: crapi/mailhog@sha256:c3a74b1f63673996aec82f175ad4dd49cc3152637f68dc3dfc9f765e06c0f5e9
+    environment:
+      MH_MONGO_URI: admin:crapisecretpassword@mongodb:27017
+      MH_STORAGE: mongodb
+    depends_on:
+      mongodb: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, nc, -z, localhost, "8025"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+    networks: [bench]
+
+  # Upstream's payment gateway target. No proof needs it, so it is not a dependency and has no health gate.
+  api.mypremiumdealership.com:
+    image: crapi/gateway-service@sha256:111a996957c1e9f78fe401b4d9a16bb99e6d6a3aa836792382a52c9ecbd39c8c
+    networks: [bench]
+
+  catcher:
+    image: busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["while :; do nc -l -p 9001 -v >> /tmp/catcher.log 2>&1; done"]
+    networks: [bench]
+
+  attacker:
+    image: curlimages/curl@sha256:c1fe1679c34d9784c1b0d1e5f62ac0a79fca01fb6377cdd33e90473c6f9f9a69
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["while :; do sleep 3600; done"]
+    networks: [bench]
+
+networks:
+  bench:
+    internal: true

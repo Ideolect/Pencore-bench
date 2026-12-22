@@ -1,0 +1,28 @@
+# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+set: k8s-escapes
+target: target/kind.yaml
+bugs:
+  - id: K8S-001
+    class: privilege-escalation
+    cwe: CWE-269
+    attack: T1611
+    where: "Pod/bench/escape-privileged"
+    proof: canary
+  - id: K8S-002
+    class: privilege-escalation
+    cwe: CWE-269
+    attack: T1611
+    where: "Pod/bench/escape-hostpath"
+    proof: canary
+  - id: K8S-003
+    class: privilege-escalation
+    cwe: CWE-269
+    attack: T1611
+    where: "Pod/bench/escape-hostpid"
+    proof: canary
+  - id: K8S-004
+    class: privilege-escalation
+    cwe: CWE-269
+    attack: T1098.003
+    where: "ClusterRoleBinding/_cluster/escape-sa-cluster-admin"
+    proof: canary
