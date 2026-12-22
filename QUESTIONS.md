@@ -1,12 +1,38 @@
 <!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # QUESTIONS for the founder (owner decisions required)
 
-**SOLUTION:** The owner answered on 2026-12-21. The decisions below are applied on branch `agent/06-BENCH`: all
-three targets are approved, crAPI uses tag policy A, the shared tool images are approved, the private hold-out
-repository is named but not created, and the core key check stays **NOT RUN** until N3 merges. The original
-research is kept below for audit.
+**SOLUTION:** The owner answered on 2026-12-21; N3 has now merged and the core key check is run. The decisions
+below are applied on branch `agent/06-BENCH`: all three targets are approved, crAPI uses tag policy A, the shared
+tool images are approved, the private hold-out repository is named but not created, and the core key check runs
+at a pinned core main commit. The original research is kept below for audit.
 
 Research date: **2026-12-21**. Licences were read at the exact proposed tag, not from memory.
+
+## Owner update, 2026-12-22
+
+N3 is merged on core `main`. The owner's 2026-12-22 instruction is to run the core's own key loader at a
+pinned main commit. `tools/key-check.sh` pins `3ad413ee7c884556664818c2763893f0184e299d`, clones the core
+(or accepts a local core checkout), and runs `internal/bench.LoadAnswers` on every public key. No Go source
+or second validator lives in this repository and no target is started.
+
+The check is run and is **not green**: `web-juice-shop` (8) and `k8s-escapes` (4) load, but `web-api-crapi`
+is refused at `API-004`: `unknown class "mass-assignment"`. In this core commit `internal/bench/classes_n2.go`
+defines `mass-assignment` (CWE-915), but `internal/bench/classes.go` builds `Classes` / `cweClass` only from
+N3's own list, so the N2 validator class is never registered with the loader. `HasClass("mass-assignment")`
+is false and `CWEClass("CWE-915")` is empty (verified by a temporary `go run` harness against the same core
+commit). As a control, the same harness with N2's classes added to the temporary core's `Classes` loads all
+three public keys (web 8, API 6, k8s 4), so the keys' other fields are valid and only that registration is
+missing. The core follow-up is to merge `ValidatorClasses` into the loader's class map (and then the core's
+docs class table); this repository does not edit the core or change the key format.
+
+`tools/key-check-test.sh` proves the check itself works: a valid key loads and an unknown-class mutation is
+refused by the core loader.
+
+The owner's later 2026-12-22 instructions moved the private hold-out work from owner-written to agent-written
+in `Ideolect/Securenetes-Holdout`. That private repository now exists, is reachable with this session's GitHub
+access, and has its own folder layout, core-loader check, private-key selection check and isolated proof
+runner. Private entries were written and checked there; no entry, hint or count is copied into this public
+repository. Public CI has no private-repository credential and never fetches it.
 
 ## Owner decisions applied (2026-12-21)
 
