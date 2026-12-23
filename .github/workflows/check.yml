@@ -15,3 +15,5 @@ jobs:
           persist-credentials: false
       - name: every file carries the mark
         run: bash tools/check-mark.sh
+      - name: hold-out check controls (offline; CI has no hold-out access)
+        run: bash tools/holdout-check-test.sh

@@ -43,9 +43,8 @@ flowchart LR
 ```
 
 Hold-out answer keys are proven bugs in the same targets, kept in the owner's private repository
-`Ideolect/securenetes-holdout` and written only by the owner, so the score cannot be tuned to the test;
-[how they are made, stored and used](docs/HOLD-OUT.md) is documented here, and they stay **NOT RUN** until
-the owner creates that repository and grants access.
+`Ideolect/Securenetes-Holdout`, so the score cannot be tuned to the test;
+[how they are made, stored, used and checked](docs/HOLD-OUT.md) is documented here.
 
 ## 🏅 Rules for a set (what makes it elite)
 
@@ -155,7 +154,6 @@ flowchart LR
 |---|---|
 | Repository, answer key format, CI (mark) | Built |
 | First sets (web app, API, Kubernetes) | NOT BUILT: arrive with core task N3 |
-| Private answer keys | NOT BUILT |
 | Scoring command and core CI gate | NOT BUILT: core task N3 |
 | Securenetes' public recall and precision | NOT RUN |
 
@@ -175,6 +173,8 @@ flowchart LR
 | [`docs/HOLD-OUT.md`](docs/HOLD-OUT.md) | the private hold-out procedure and what stays NOT RUN |
 | `tools/preflight.sh` | refuses a target that is not pinned, isolated, or free of a `prod` context |
 | `tools/prove.sh` | runs every proof and prints one PROVEN/FAILED line per bug with a canary id |
+| `tools/holdout-check.sh` | runs the private hold-out checks against this tree, only with the owner's access; prints PASS, FAIL or NOT RUN |
+| `tools/holdout-check-test.sh` | CI: offline controls for the hold-out check (no access means NOT RUN, nothing private printed) |
 | `tools/check-mark.sh` | CI: every file carries the Ideolect mark |
 
 ## 🧱 Built as

@@ -8,8 +8,8 @@ targets, kept out of every public file, and written in the private repository un
 
 - Private repository: `Ideolect/Securenetes-Holdout`, created by the owner. The public `securenetes-bench`
   repository, its issues, PRs and CI logs never contain a hold-out entry, a hint of one, or its count.
-- Only people the owner names in writing may write entries. The owner's 2026-12-22 correction assigns the first
-  private entries to this agent. Contributors and other agents do not see or copy them.
+- Only people the owner names in writing may write entries. Contributors and other agents do not see or copy
+  them.
 - Access is granted by the owner, not requested in a public issue. Public CI has no credential for the private
   repository and never fetches it. The private repository runs its own checks.
 
@@ -42,6 +42,25 @@ The format is exactly `schema/answers.md`: `set`, `target`, `bugs[]` with `id`, 
 never logs key contents. The public runner in this repository does not read that directory and has no flag
 for it. A private run produces the same public metrics; its logs still contain only bug ids and canary ids.
 The private repository keeps its own runner and core-loader checks; public CI does not run them.
+
+## Checking from this repository
+
+`tools/holdout-check.sh` lets the owner run the private repository's own checks against this checkout without
+copying anything into it: its keys through the core loader, and its leak check over this tree, so a public
+change can be checked before it is pushed.
+
+```sh
+SN_HOLDOUT_TOKEN=<read-only token for the private repository> bash tools/holdout-check.sh
+SN_HOLDOUT_DIR=<a private checkout> bash tools/holdout-check.sh        # or use a local checkout
+```
+
+- Without either variable it prints `hold-out check: NOT RUN` and exits 3, and fetches nothing. Public CI never
+  has either, so it never runs there.
+- It prints exactly one line, `PASS`, `FAIL` or `NOT RUN`: never an entry, id, place, hint, count or the token.
+  Public pull requests report the hold-out only in that form.
+- The token reaches git through the environment, never the command line, and is not passed to the private
+  checks. The clone lives in a private temporary folder that is removed on exit.
+- `tools/holdout-check-test.sh` (in CI, offline) proves these rules with a stand-in private repository.
 
 ## Rotation and incidents
 
