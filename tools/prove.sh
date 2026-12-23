@@ -37,7 +37,7 @@ check_out() { # file, canary
 proof_env() { # bug id: prints docker compose -e flags
   case "$SET:$1" in
     web-juice-shop:JUICE-001) echo '-e BASE -e USER_A_EMAIL' ;;
-    web-juice-shop:JUICE-003) echo '-e BASE -e USER_A_ID -e USER_B_TOKEN' ;;
+    web-juice-shop:JUICE-003) echo '-e BASE -e USER_A_ID -e USER_A_TOKEN -e USER_B_TOKEN -e USER_A_EMAIL' ;;
     web-juice-shop:JUICE-004) echo '-e BASE -e TARGET_FEEDBACK_ID -e USER_B_TOKEN' ;;
     web-juice-shop:JUICE-005) echo '-e BASE -e BASKET_ID -e USER_B_TOKEN' ;;
     web-juice-shop:JUICE-006) echo '-e BASE -e TARGET_PRODUCT_ID' ;;
