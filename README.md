@@ -44,8 +44,8 @@ flowchart LR
   K["private hold-out keys<br/>not in this repository"] -.-> M
 ```
 
-Hold-out answer keys are proven bugs in the same targets, kept in a private repository and written only by the
-owner, so the score cannot be tuned to the test. How they are made and used is in [docs/HOLD-OUT.md](docs/HOLD-OUT.md).
+Hold-out answer keys are proven bugs in the same targets, kept in the owner's private repository, so the score
+cannot be tuned to the test. How they are made, used and checked is in [docs/HOLD-OUT.md](docs/HOLD-OUT.md).
 
 ## Rules for a set
 
@@ -63,6 +63,7 @@ bash tools/preflight.sh web-juice-shop   # refuses a target that is not pinned, 
 bash tools/prove.sh web-juice-shop       # proves every key entry: one PROVEN or FAILED line per bug, with a canary id
 bash tools/key-check.sh                  # checks every answer key with the core's own loader
 bash tools/check-mark.sh                 # every file carries the Ideolect mark
+bash tools/holdout-check.sh              # owner only: PASS, FAIL or NOT RUN, and nothing private is printed
 ```
 
 Use `web-api-crapi` or `k8s-escapes` for the other sets. Each set's `TARGET.md` and `setup.sh` give the exact steps
@@ -81,7 +82,7 @@ for that target.
 | `sets/<set>/proofs/<BUG-ID>.sh` | one reproducer per key entry, with its negative control, run only inside the attacker container |
 | [`schema/answers.md`](schema/answers.md) | the answer key format |
 | [`sets/README.md`](sets/README.md) | folder layout and naming |
-| `tools/` | `preflight.sh`, `prove.sh`, `key-check.sh` and their tests, `check-mark.sh` |
+| `tools/` | `preflight.sh`, `prove.sh`, `key-check.sh`, `holdout-check.sh` and their tests, `check-mark.sh` |
 
 ## Built as
 

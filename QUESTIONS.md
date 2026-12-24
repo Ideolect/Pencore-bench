@@ -8,6 +8,13 @@ at a pinned core main commit. The original research is kept below for audit.
 
 Research date: **2026-12-21**. Licences were read at the exact proposed tag, not from memory.
 
+## Update, 2026-12-24
+
+The core follow-up described below is done: core commit `1be3cb9dd3157bcc3e1c559a29d2b8ab5692426b` lists every
+validator class in `internal/bench/classes.go`, and `tools/key-check.sh` pins it. All three public keys load
+(web 8, API 6, k8s 4). The key check also no longer makes a partial clone of a local core checkout, which never
+finished in CI. The 2026-12-22 text is kept for audit.
+
 ## Owner update, 2026-12-22
 
 N3 is merged on core `main`. The owner's 2026-12-22 instruction is to run the core's own key loader at a
