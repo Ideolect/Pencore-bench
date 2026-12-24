@@ -1,107 +1,104 @@
 <!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 <div align="center">
 
-# securenetes-bench
+# Pencore Bench
 
-**The scoreboard Securenetes cannot cheat: real targets with proven bugs, public answer keys, and a number that anyone can repeat.**
+**Anyone can say "most capable". This is where Pencore has to prove it.**
 
 [![check](https://github.com/Ideolect/securenetes-bench/actions/workflows/check.yml/badge.svg)](https://github.com/Ideolect/securenetes-bench/actions/workflows/check.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-5fd0b4)](LICENSE)
-[![Language: YAML + manifests](https://img.shields.io/badge/language-YAML_+_manifests-0b7a65)](#built-as)
+[![Built in: YAML](https://img.shields.io/badge/built_in-YAML-0b7a65)](#built-as)
+[![Platform: Pencore](https://img.shields.io/badge/platform-Pencore-07090a)](https://github.com/Ideolect/Securenetes)
 
 </div>
 
 > [!TIP]
-> **SOLUTION:** a claim like "finds more and proves more" is worth nothing without a measurement anyone can repeat.
-> This repository is that measurement: start a target in the mirror, run Securenetes, compare with the answer key.
+> **SOLUTION:** start a real vulnerable target in the sandbox, let Pencore attack it, and compare with an answer key of
+> bugs that are proven to exist. The number that comes out is one anyone can repeat.
 
-Securenetes is one product built to face every attack, and this repository is what keeps that honest. Every
-capability, from attack agents to heals, is scored here against bugs that are proven to exist, so the product can only
-get stronger and never just louder.
+[Pencore](https://github.com/Ideolect/Securenetes) is one cyber security platform against every attack. A claim like that is worth nothing without a
+scoreboard it cannot cheat.
 
-## Why it exists
+> [!NOTE]
+> Pencore is the new name of Securenetes. Repositories, commands and environment variables are still called
+> `securenetes`, so everything below works exactly as written.
 
-Securenetes counts a finding only when an attack worked on the mirror, and a heal only when the re-attack fails.
-The benchmark turns that into numbers that are measured the same way every time, so quality can only go forward.
-A score that has not been measured is reported as **NOT RUN**, never estimated.
+## What is measured
 
-| Metric | Meaning |
+| Number | The question it answers |
 |---|---|
-| recall | proven bugs found / bugs in the answer key |
-| precision | findings that match a key entry / all findings |
-| false-positive rate | unmatched findings / all findings |
-| heal rate | key bugs that ended in a proven heal, jail or plan |
-| cost per proven finding | wall-clock time and model spend / proven findings |
+| recall | how many of the real bugs did it find? |
+| precision | how much of what it said was true? |
+| false-positive rate | how much of the analyst's time did it waste? |
+| cost per proven bug | what did it cost in time and model spend? |
+
+A score that has not been measured is `NOT RUN`. It is never estimated.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  B["securenetes-bench<br/>pinned commit"] --> T["start the target in the mirror<br/>images pinned by digest"]
-  T --> S["securenetes deep / ultra"]
-  S --> M["match findings to answers.yaml<br/>class + location"]
-  M --> N["recall · precision · FP rate · heal rate · cost"]
-  K["private hold-out keys<br/>not in this repository"] -.-> M
+  T["a real target<br/>pinned by digest, no way out"] --> S["Pencore attacks it"]
+  S --> M["match against the answer key<br/>class + location"]
+  K["public keys"] --> M
+  H["private hold-out keys<br/>so nobody can tune to the test"] -.-> M
+  M --> N["recall · precision · cost"]
 ```
 
-Hold-out answer keys are proven bugs in the same targets, kept in the owner's private repository, so the score
-cannot be tuned to the test. How they are made, used and checked is in [docs/HOLD-OUT.md](docs/HOLD-OUT.md).
+| Set | Target |
+|---|---|
+| `sets/web-juice-shop/` | OWASP Juice Shop, a modern web app |
+| `sets/web-api-crapi/` | crAPI, an API full of access-control bugs |
+| `sets/k8s-escapes/` | container and cluster escapes on a pinned kind cluster |
+
+How the hold-out works is in [docs/HOLD-OUT.md](docs/HOLD-OUT.md).
 
 ## Rules for a set
 
-1. **Only proven bugs.** Each key entry says how it is proven (`canary`, `differential`, `callback`,
-   `cross-account`) and carries its CWE and ATT&CK ids.
-2. **Licence first.** The target's licence is read and recorded before it lands.
-3. **Pinned or it does not run.** Every image is pinned by `@sha256` digest, so scores months apart compare.
-4. **Mirror only.** Targets run on the core's isolated mirror network, never exposed.
-5. **One domain, done well:** web app, API, Kubernetes, host, cloud twin or data store.
+1. **Only proven bugs.** Every entry says how it was proven: `canary`, `differential`, `callback` or `cross-account`.
+2. **Every proof has a control** that must fail when the bug is not there.
+3. **Pinned or it does not run.** Images by `@sha256`, so scores months apart can be compared.
+4. **No way out.** Targets run on an isolated network and are never exposed.
+5. **Licence first**, read and recorded in `TARGET.md` before the target lands.
 
-## Quick start
+## Run it
 
 ```sh
-bash tools/preflight.sh web-juice-shop   # refuses a target that is not pinned, isolated, or free of a prod context
-bash tools/prove.sh web-juice-shop       # proves every key entry: one PROVEN or FAILED line per bug, with a canary id
-bash tools/key-check.sh                  # checks every answer key with the core's own loader
+bash tools/preflight.sh web-juice-shop   # refuses a target that is not pinned and isolated
+bash tools/prove.sh web-juice-shop       # one PROVEN or FAILED line per bug
+bash tools/key-check.sh                  # every answer key through the core's own loader
 bash tools/check-mark.sh                 # every file carries the Ideolect mark
 bash tools/holdout-check.sh              # owner only: PASS, FAIL or NOT RUN, and nothing private is printed
 ```
 
-Use `web-api-crapi` or `k8s-escapes` for the other sets. Each set's `TARGET.md` and `setup.sh` give the exact steps
-for that target.
+The other sets are `web-api-crapi` and `k8s-escapes`; each one's `TARGET.md` and `setup.sh` give its exact steps.
 
-## Project layout
+## Layout
 
 | Path | What it holds |
 |---|---|
-| `sets/web-juice-shop/` | OWASP Juice Shop web app set |
-| `sets/web-api-crapi/` | crAPI API set (IDOR, BOLA, SSRF and more) |
-| `sets/k8s-escapes/` | Kubernetes escape set on a pinned kind cluster |
-| `sets/<set>/target/` | how to start the target in the mirror: digest-only Compose images on an internal network, or kind config and manifests |
-| `sets/<set>/answers.yaml` | the answer key: every bug with class, CWE, ATT&CK, location and how it is proven |
-| `sets/<set>/TARGET.md` | the target's upstream, tag, digest and licence |
-| `sets/<set>/proofs/<BUG-ID>.sh` | one reproducer per key entry, with its negative control, run only inside the attacker container |
-| [`schema/answers.md`](schema/answers.md) | the answer key format |
-| [`sets/README.md`](sets/README.md) | folder layout and naming |
-| `tools/` | `preflight.sh`, `prove.sh`, `key-check.sh`, `holdout-check.sh` and their tests, `check-mark.sh` |
+| `sets/<set>/answers.yaml` | the answer key ([format](schema/answers.md)) |
+| `sets/<set>/proofs/` | one reproducer per bug, with its control |
+| `sets/<set>/target/` · `TARGET.md` · `setup.sh` | the target, its source and licence, and how it starts |
+| `tools/` | preflight, proof runner, key check, hold-out check and their tests |
 
 ## Built as
 
-YAML answer keys plus Docker Compose and Kubernetes manifests for the targets. No product code lives here: scoring
-is done by the Go binary in the core. The targets are third-party applications in their own languages, run only in
-the mirror.
+YAML keys, shell proofs, and Compose or Kubernetes manifests for the targets. Scoring is done by the Go binary in the
+core.
 
-## Contributing
+## For build agents
 
-1. Read the core's [`CLAUDE.md`](https://github.com/Ideolect/Securenetes/blob/main/CLAUDE.md), then
-   [`CLAUDE.md`](CLAUDE.md) and [`schema/answers.md`](schema/answers.md) here.
-2. One set per pull request, with the licence, the digests, and how every key entry was proven.
-3. Never add a bug you have not proven on the running target.
+- A harder target is worth more than an easier number.
+- Never add a bug you have not proven on the running target, and never change a key to make a score look better.
+- One set per pull request, with the licence, the digests and the proof output.
+- Read the core's [`CLAUDE.md`](https://github.com/Ideolect/Securenetes/blob/main/CLAUDE.md), then [`CLAUDE.md`](CLAUDE.md) and
+  [`schema/answers.md`](schema/answers.md) here.
 
 ## Licence and contact
 
-Apache License 2.0, see [LICENSE](LICENSE). Each target keeps its own licence, recorded in its `TARGET.md`. Part of
-[Securenetes](https://github.com/Ideolect/Securenetes) by [Ideolect](https://github.com/Ideolect) ·
-[mhdali@storive.in](mailto:mhdali@storive.in)
+Apache License 2.0: [LICENSE](LICENSE). Each target keeps its own licence, recorded in its `TARGET.md`. Part of [Pencore](https://github.com/Ideolect/Securenetes) by
+[Ideolect](https://github.com/Ideolect) · [mhdali@storive.in](mailto:mhdali@storive.in)
 
 ---
 <sub>Ideolect · Securenetes</sub>
