@@ -11,7 +11,8 @@ PA=$(rnd 12); P2=$(rnd 12); PB=$(rnd 12); EA="user_a_$R@bench.test"; EB="user_b_
 reg "$EA" "$PA"; reg "$EB" "$PB"
 LA=$(login "$EA" "$PA"); LB=$(login "$EB" "$PB")
 TA=$(printf '%s' "$LA" | jget x token); TB=$(printf '%s' "$LB" | jget x token); BID=$(printf '%s' "$LA" | sed -n 's/.*"bid":\([0-9]*\).*/\1/p')
-UIDA=$(curl -fsS "$B/api/Users?email=$EA" -H "Authorization: Bearer $TA" | sed -n 's/.*"id":\([0-9]*\)".*/\1/p' | head -1)
+UIDA=$(curl -fsS "$B/api/Users?email=$EA" -H "Authorization: Bearer $TA" | sed -n 's/.*"id":\([0-9][0-9]*\).*/\1/p' | head -1)
+[ -n "$UIDA" ] || { echo 'setup: USER_A_ID is empty (single-user id lookup failed)' >&2; exit 1; }
 curl -fsS -X POST "$B/profile" -H "Cookie: token=$TA" -H 'Content-Type: application/x-www-form-urlencoded' --data-urlencode "username=$UN" -o /dev/null
 CAP=$(curl -fsS "$B/rest/captcha"); CID=$(printf '%s' "$CAP" | sed -n 's/.*"captchaId":\([0-9]*\).*/\1/p'); CANS=$(printf '%s' "$CAP" | jget x answer)
 FC="fb$(rnd 10)"

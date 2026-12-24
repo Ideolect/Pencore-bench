@@ -5,7 +5,7 @@
 # clone of the core and the core package does all validation. No target is started.
 set -euo pipefail
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-CORE_COMMIT=${CORE_COMMIT:-3ad413ee7c884556664818c2763893f0184e299d}
+CORE_COMMIT=${CORE_COMMIT:-1be3cb9dd3157bcc3e1c559a29d2b8ab5692426b}
 if [ "${1:-}" = "--" ]; then
   shift
   CORE_SOURCE=${CORE_REPO:-https://github.com/Ideolect/Securenetes.git}
@@ -17,7 +17,11 @@ else
 fi
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/sn-bench-keycheck.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT INT TERM
-git clone -q --filter=blob:none --no-checkout "$CORE_SOURCE" "$WORK/core"
+# Only a remote is cloned without its files. A local checkout (CI's is shallow) cannot serve a partial clone: git
+# would ask it for the missing objects again and again and never finish.
+filter=()
+[[ "$CORE_SOURCE" == *://* && "$CORE_SOURCE" != file://* ]] && filter=(--filter=blob:none)
+git clone -q ${filter[@]+"${filter[@]}"} --no-checkout "$CORE_SOURCE" "$WORK/core"
 git -C "$WORK/core" checkout -q --detach "$CORE_COMMIT"
 actual=$(git -C "$WORK/core" rev-parse HEAD)
 [ "$actual" = "$CORE_COMMIT" ] || { echo "FAIL: core checkout is $actual, expected $CORE_COMMIT"; exit 1; }

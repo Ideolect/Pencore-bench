@@ -68,7 +68,10 @@ bash tools/preflight.sh web-juice-shop   # refuses a target that is not pinned a
 bash tools/prove.sh web-juice-shop       # one PROVEN or FAILED line per bug
 bash tools/key-check.sh                  # every answer key through the core's own loader
 bash tools/check-mark.sh                 # every file carries the Ideolect mark
+bash tools/holdout-check.sh              # owner only: PASS, FAIL or NOT RUN, and nothing private is printed
 ```
+
+The other sets are `web-api-crapi` and `k8s-escapes`; each one's `TARGET.md` and `setup.sh` give its exact steps.
 
 ## Layout
 
