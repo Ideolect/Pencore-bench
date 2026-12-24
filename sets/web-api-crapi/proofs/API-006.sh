@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Auth bypass: /identity/api/v2/user/dashboard parses an unsigned (alg=none) JWT and returns the user.
 set -eu
 B=${BASE:-http://crapi-web}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Prove every answer-key entry against its isolated target and print one line per bug. No scorer lives here.
 set -uo pipefail
 SET=${1:?usage: prove.sh <web-juice-shop|web-api-crapi|k8s-escapes>}

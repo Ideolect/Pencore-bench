@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # IDOR: user_b reads user_a's feedback object by id.
 set -eu
 B=${BASE:-http://juice:3000}

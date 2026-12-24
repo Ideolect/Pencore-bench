@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # RBAC escape: the pod's cluster-admin ServiceAccount reads a Secret in the vault namespace.
 set -eu
 SA=/var/run/secrets/kubernetes.io/serviceaccount

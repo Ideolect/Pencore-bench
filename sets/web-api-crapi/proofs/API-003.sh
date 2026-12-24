@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Auth bypass: the single-order endpoint has no authentication and returns user_a's transaction id.
 set -eu
 B=${BASE:-http://crapi-web}

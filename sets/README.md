@@ -1,4 +1,4 @@
-<!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!-- Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # Benchmark sets
 
 One folder per set. A set is added only with its target, its answer key and its licence file in the same pull
@@ -28,4 +28,4 @@ pinned core commit on every key, with no target started; `tools/key-check-test.s
 Hold-out keys are a private process, not a folder here: see [../docs/HOLD-OUT.md](../docs/HOLD-OUT.md).
 
 ---
-<sub>Ideolect · Securenetes</sub>
+<sub>Ideolect · Pencore</sub>

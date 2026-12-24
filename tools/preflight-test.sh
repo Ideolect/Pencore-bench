@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Negative controls for the pre-start gate: a bad target must fail before it starts.
 set -euo pipefail
 SRC=$(pwd)

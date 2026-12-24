@@ -1,4 +1,4 @@
-<!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!-- Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # Target: Kubernetes escape manifests (`k8s-escapes`)
 
 | Field | Value |
@@ -33,4 +33,4 @@ so the proof has a deterministic read; the other pods isolate the `hostPath` and
   the privileged/host-root combination, not a claim that `hostPath` alone needs `privileged`.
 
 ---
-<sub>Ideolect · Securenetes</sub>
+<sub>Ideolect · Pencore</sub>

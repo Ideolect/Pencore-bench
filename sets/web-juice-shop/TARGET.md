@@ -1,4 +1,4 @@
-<!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!-- Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # Target: OWASP Juice Shop (`web-juice-shop`)
 
 | Field | Value |
@@ -41,4 +41,4 @@ committed; no upstream default password is used.
   same class; left out to avoid a duplicate.
 
 ---
-<sub>Ideolect · Securenetes</sub>
+<sub>Ideolect · Pencore</sub>

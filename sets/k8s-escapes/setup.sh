@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Runs on the CI host after kind is up. Plants one fresh canary per escape on the node or in the API.
 set -eu
 rnd() { head -c 16 /dev/urandom | od -An -tx1 | tr -d ' \n'; }

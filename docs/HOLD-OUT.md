@@ -1,4 +1,4 @@
-<!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!-- Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # Hold-out answer keys
 
 Hold-out keys measure whether a score was tuned to the public test. They are proven bugs in the **same** pinned
@@ -6,7 +6,7 @@ targets, kept out of every public file, and written in the private repository un
 
 ## Place and access
 
-- Private repository: `Ideolect/Securenetes-Holdout`, created by the owner. The public `securenetes-bench`
+- Private repository: `Ideolect/Pencore-Holdout`, created by the owner. The public `pencore-bench`
   repository, its issues, PRs and CI logs never contain a hold-out entry, a hint of one, or its count.
 - Only people the owner names in writing may write entries. Contributors and other agents do not see or copy
   them.
@@ -38,7 +38,7 @@ The format is exactly `schema/answers.md`: `set`, `target`, `bugs[]` with `id`, 
 
 ## How the core uses it
 
-`securenetes bench --bench-dir <bench checkout> --key-dir <private key directory>` loads the private key and
+`pencore bench --bench-dir <bench checkout> --key-dir <private key directory>` loads the private key and
 never logs key contents. The public runner in this repository does not read that directory and has no flag
 for it. A private run produces the same public metrics; its logs still contain only bug ids and canary ids.
 The private repository keeps its own runner and core-loader checks; public CI does not run them.
@@ -70,4 +70,4 @@ SN_HOLDOUT_DIR=<a private checkout> bash tools/holdout-check.sh        # or use 
   the log, and tell the owner privately.
 
 ---
-<sub>Ideolect · Securenetes</sub>
+<sub>Ideolect · Pencore</sub>

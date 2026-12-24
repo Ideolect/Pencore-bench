@@ -1,4 +1,4 @@
-<!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!-- Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 # QUESTIONS for the founder (owner decisions required)
 
 **SOLUTION:** The owner answered on 2026-12-21; N3 has now merged and the core key check is run. The decisions
@@ -11,7 +11,7 @@ Research date: **2026-12-21**. Licences were read at the exact proposed tag, not
 ## Update, 2026-12-24
 
 The core follow-up described below is done: core commit `1be3cb9dd3157bcc3e1c559a29d2b8ab5692426b` lists every
-validator class in `internal/bench/classes.go`, and `tools/key-check.sh` pins it. All three public keys load
+validator class in `internal/bench/classes.go`; `tools/key-check.sh` pins that commit or a later one. All three public keys load
 (web 8, API 6, k8s 4). The key check also no longer makes a partial clone of a local core checkout, which never
 finished in CI. The 2026-12-22 text is kept for audit.
 
@@ -36,7 +36,7 @@ docs class table); this repository does not edit the core or change the key form
 refused by the core loader.
 
 The owner's later 2026-12-22 instructions moved the private hold-out work from owner-written to agent-written
-in `Ideolect/Securenetes-Holdout`. That private repository now exists, is reachable with this session's GitHub
+in `Ideolect/Pencore-Holdout`. That private repository now exists, is reachable with this session's GitHub
 access, and has its own folder layout, core-loader check, private-key selection check and isolated proof
 runner. Private entries were written and checked there; no entry, hint or count is copied into this public
 repository. Public CI has no private-repository credential and never fetches it.
@@ -52,7 +52,7 @@ part of the branch:
   TARGET.md is written.
 - Support images approved, all pinned by digest: postgres:14, mongo:4.4, chromadb/chroma,
   crapi/mailhog:1.1.6-rc8, crapi/gateway-service:1.1.6-rc8. curl and BusyBox tool images approved.
-- Hold-out place: a private GitHub repo Ideolect/securenetes-holdout; only the owner writes entries. Until it
+- Hold-out place: a private GitHub repo Ideolect/Pencore-Holdout; only the owner writes entries. Until it
   exists, hold-out keys stay NOT RUN.
 - Key check: approved, run the core's own loader at a pinned commit only after N3 merges; until then record
   NOT RUN.
@@ -62,7 +62,7 @@ part of the branch:
 | Targets (Step 0) | `web = yes`, `api = yes`, `k8s = yes` | `web-juice-shop`, `web-api-crapi` and `k8s-escapes` are approved; each `TARGET.md` records the licence and pinned digests |
 | crAPI tag policy | **A**: `crapi-identity:1.1.6` by digest; `community`, `workshop`, `web`, `chatbot`, `gateway-service`, `mailhog` at `1.1.6-rc8` by digest | `sets/web-api-crapi/TARGET.md` records the mismatch; `compose.yaml` starts only the approved images that proofs need; the approved chatbot and `chromadb/chroma` are not started |
 | Support and tool images | Approved, all by digest: `postgres:14`, `mongo:4.4`, `chromadb/chroma`, `crapi/mailhog:1.1.6-rc8`, `crapi/gateway-service:1.1.6-rc8`; curl and BusyBox tool images approved | Every image used by a target is `name@sha256:…`; `preflight.sh` refuses anything else |
-| Private hold-out place (Step 6) | Private GitHub repository `Ideolect/securenetes-holdout`; **only the owner writes entries** | `docs/HOLD-OUT.md` names this repository and owner-only writes. It did not exist on 2026-12-21, so hold-out keys stay **NOT RUN** and no public CI job fetches it |
+| Private hold-out place (Step 6) | Private GitHub repository `Ideolect/Pencore-Holdout`; **only the owner writes entries** | `docs/HOLD-OUT.md` names this repository and owner-only writes. It did not exist on 2026-12-21, so hold-out keys stay **NOT RUN** and no public CI job fetches it |
 | Core key check (Step 7) | Approved: run the core's own loader at a pinned commit **only after N3 merges**; until then **NOT RUN** | No loader or second validator is claimed. Core `main` at `1e732a8378169635efd02985adb6c5bf1e134583` still has no `internal/bench`; the key check stays **NOT RUN** |
 
 Digest re-read on **2026-12-21** from the Docker Hub tag API when `TARGET.md` was written/updated; every used
@@ -145,10 +145,10 @@ hold-out entry, hint, or count will be committed to this public repository.
 
 ## Decision 3 · core key check (Step 7)
 
-Core `main` at `19bf5df` has no `internal/bench` and no `securenetes bench` check-only command. The N3 work exists
+Core `main` at `19bf5df` has no `internal/bench` and no `pencore bench` check-only command. The N3 work exists
 on a local unmerged branch. The proposed plan is to run the core's own loader at a pinned commit **only after** N3
 merges and exposes a check-only mode; otherwise the PR records `key check: NOT RUN (needs a check-only mode in the
 core)` and no second validator is written in this repository. Please confirm or override this plan.
 
 ---
-<sub>Ideolect · Securenetes</sub>
+<sub>Ideolect · Pencore</sub>

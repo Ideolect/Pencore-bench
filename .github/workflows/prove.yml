@@ -1,4 +1,4 @@
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 name: prove
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 env:
   CHECKOUT: 3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-  CORE_COMMIT: 1be3cb9dd3157bcc3e1c559a29d2b8ab5692426b # core with every validator class in its key loader
+  CORE_COMMIT: 47d7e0de18e92dd8c6c6db34159f616c2b274e75 # core with every validator class in its key loader
 jobs:
   preflight:
     runs-on: ubuntu-latest
@@ -38,7 +38,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Ideolect/Securenetes
+          repository: Ideolect/Pencore
           ref: ${{ env.CORE_COMMIT }}
           path: core
           persist-credentials: false

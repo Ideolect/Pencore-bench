@@ -1,14 +1,14 @@
-<!-- Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!-- Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
 <div align="center">
 
 # Pencore Bench
 
 **Anyone can say "most capable". This is where Pencore has to prove it.**
 
-[![check](https://github.com/Ideolect/securenetes-bench/actions/workflows/check.yml/badge.svg)](https://github.com/Ideolect/securenetes-bench/actions/workflows/check.yml)
+[![check](https://github.com/Ideolect/Pencore-bench/actions/workflows/check.yml/badge.svg)](https://github.com/Ideolect/Pencore-bench/actions/workflows/check.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-5fd0b4)](LICENSE)
 [![Built in: YAML](https://img.shields.io/badge/built_in-YAML-0b7a65)](#built-as)
-[![Platform: Pencore](https://img.shields.io/badge/platform-Pencore-07090a)](https://github.com/Ideolect/Securenetes)
+[![Platform: Pencore](https://img.shields.io/badge/platform-Pencore-07090a)](https://github.com/Ideolect/Pencore)
 
 </div>
 
@@ -16,12 +16,8 @@
 > **SOLUTION:** start a real vulnerable target in the sandbox, let Pencore attack it, and compare with an answer key of
 > bugs that are proven to exist. The number that comes out is one anyone can repeat.
 
-[Pencore](https://github.com/Ideolect/Securenetes) is one cyber security platform against every attack. A claim like that is worth nothing without a
+[Pencore](https://github.com/Ideolect/Pencore) is one cyber security platform against every attack. A claim like that is worth nothing without a
 scoreboard it cannot cheat.
-
-> [!NOTE]
-> Pencore is the new name of Securenetes. Repositories, commands and environment variables are still called
-> `securenetes`, so everything below works exactly as written.
 
 ## What is measured
 
@@ -92,13 +88,13 @@ core.
 - A harder target is worth more than an easier number.
 - Never add a bug you have not proven on the running target, and never change a key to make a score look better.
 - One set per pull request, with the licence, the digests and the proof output.
-- Read the core's [`CLAUDE.md`](https://github.com/Ideolect/Securenetes/blob/main/CLAUDE.md), then [`CLAUDE.md`](CLAUDE.md) and
+- Read the core's [`CLAUDE.md`](https://github.com/Ideolect/Pencore/blob/main/CLAUDE.md), then [`CLAUDE.md`](CLAUDE.md) and
   [`schema/answers.md`](schema/answers.md) here.
 
 ## Licence and contact
 
-Apache License 2.0: [LICENSE](LICENSE). Each target keeps its own licence, recorded in its `TARGET.md`. Part of [Pencore](https://github.com/Ideolect/Securenetes) by
+Apache License 2.0: [LICENSE](LICENSE). Each target keeps its own licence, recorded in its `TARGET.md`. Part of [Pencore](https://github.com/Ideolect/Pencore) by
 [Ideolect](https://github.com/Ideolect) · [mhdali@storive.in](mailto:mhdali@storive.in)
 
 ---
-<sub>Ideolect · Securenetes</sub>
+<sub>Ideolect · Pencore</sub>
