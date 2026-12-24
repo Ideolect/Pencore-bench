@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Controls for the core key check: a valid key must load, and each strict-loader refusal must fail the gate.
 set -euo pipefail
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)

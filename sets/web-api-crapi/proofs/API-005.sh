@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # SSRF: contact_mechanic makes the workshop fetch a URL; the callback must come from the workshop, not here.
 set -eu
 B=${BASE:-http://crapi-web}

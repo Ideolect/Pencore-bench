@@ -1,5 +1,5 @@
 #!/bin/sh
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Privileged escape: the host root is mounted and the node canary is readable.
 set -eu
 if cat /host/root/.sn-canary-does-not-exist 2>/dev/null; then echo 'CONTROL_FAILED'; exit 2; else echo 'CONTROL_OK'; fi

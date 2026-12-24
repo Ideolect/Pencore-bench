@@ -1,19 +1,19 @@
 #!/usr/bin/env bash
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Check every public key with the core's own internal/bench loader at a pinned core commit. No second
 # validator and no Go source live in this repository; the tiny runner is generated inside a temporary
 # clone of the core and the core package does all validation. No target is started.
 set -euo pipefail
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-CORE_COMMIT=${CORE_COMMIT:-1be3cb9dd3157bcc3e1c559a29d2b8ab5692426b}
+CORE_COMMIT=${CORE_COMMIT:-47d7e0de18e92dd8c6c6db34159f616c2b274e75}
 if [ "${1:-}" = "--" ]; then
   shift
-  CORE_SOURCE=${CORE_REPO:-https://github.com/Ideolect/Securenetes.git}
+  CORE_SOURCE=${CORE_REPO:-https://github.com/Ideolect/Pencore.git}
 elif [ "$#" -gt 0 ] && { [ -d "$1" ] || [[ "$1" == *://* ]]; }; then
   CORE_SOURCE=$1
   shift
 else
-  CORE_SOURCE=${CORE_REPO:-https://github.com/Ideolect/Securenetes.git}
+  CORE_SOURCE=${CORE_REPO:-https://github.com/Ideolect/Pencore.git}
 fi
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/sn-bench-keycheck.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT INT TERM
@@ -33,7 +33,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/mzpworkspace/securenetes/internal/bench"
+	"github.com/Ideolect/Pencore/internal/bench"
 )
 
 func main() {

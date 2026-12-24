@@ -1,4 +1,4 @@
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # OWASP crAPI, owner-approved tag policy A: identity 1.1.6, the other services 1.1.6-rc8, all by digest.
 # One internal network, no published ports, no host mounts, no chatbot, no chroma.
 name: sn-bench-web-api-crapi

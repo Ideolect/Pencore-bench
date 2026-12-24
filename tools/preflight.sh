@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Refuse a target before it starts: digest-only images, internal network, no published ports, no prod context.
 set -euo pipefail
 set_name=${1:?usage: preflight.sh <set>}

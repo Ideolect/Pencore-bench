@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Controls for tools/holdout-check.sh, offline, with a stand-in private repository and a stand-in git:
 # no access is NOT RUN and fetches nothing; PASS and FAIL follow the private checks; nothing the private checks
 # print, and never the token, reaches the output; the token is not on any command line and not passed on.
@@ -53,7 +53,7 @@ out=$(run SN_HOLDOUT_DIR="$T/priv-none"); rc=$?
 rm -f "$T/check.env"
 out=$(run SN_HOLDOUT_TOKEN="$TOKEN"); rc=$?
 [ "$rc" = 0 ] && [ "$out" = 'hold-out check: PASS' ] || no "token clone must PASS: rc=$rc $out"
-grep -q 'clone -q --depth 1 https://github.com/Ideolect/Securenetes-Holdout.git' "$T/git.argv" || no 'clone URL'
+grep -q 'clone -q --depth 1 https://github.com/Ideolect/Pencore-Holdout.git' "$T/git.argv" || no 'clone URL'
 grep -qF "$TOKEN" "$T/git.argv" && no 'token on the git command line'
 want=$(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')
 grep -qxF "http.https://github.com/.extraheader=AUTHORIZATION: basic $want" "$T/git.cfg" || no 'token not given to git through the environment'

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # Run the private hold-out repository's own checks (its keys through the core loader, and its leak check
 # against THIS tree) only when the owner gives access. Fails closed:
 #   no SN_HOLDOUT_TOKEN and no SN_HOLDOUT_DIR  -> "hold-out check: NOT RUN", exit 3, nothing fetched
@@ -11,7 +11,7 @@
 # Optional: SN_HOLDOUT_REPO (clone URL), SN_HOLDOUT_REF (branch or tag), SN_CORE_DIR (local core clone).
 set -euo pipefail
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-REPO=${SN_HOLDOUT_REPO:-https://github.com/Ideolect/Securenetes-Holdout.git}
+REPO=${SN_HOLDOUT_REPO:-https://github.com/Ideolect/Pencore-Holdout.git}
 TOKEN=${SN_HOLDOUT_TOKEN:-}
 DIR=${SN_HOLDOUT_DIR:-}
 unset SN_HOLDOUT_TOKEN

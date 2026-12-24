@@ -1,4 +1,4 @@
-# Ideolect · Securenetes | securenetes-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
+# Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect)
 # OWASP Juice Shop v20.5.0, internal network only. The attacker executes proofs here; nothing is published.
 name: sn-bench-web-juice
 
