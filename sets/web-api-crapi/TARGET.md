@@ -61,10 +61,8 @@ two auth bypasses are classed `weak-auth` because N2's `auth-bypass` reuses CWE-
 get an item for free" challenge (negative quantity); the differential oracle reads `available_credit` as
 admin before and after.
 
-At core `3ad413ee7c884556664818c2763893f0184e299d`, the loader does not register N2's `ValidatorClasses`
-into `Classes`, so `tools/key-check.sh` refuses `API-004` as an unknown class even though the proof is green.
-That is a core taxonomy-registration defect, not a key-format change; the required core follow-up is recorded
-in `QUESTIONS.md`. A temporary control that adds N2's classes to the core list loads this whole key (6 bugs).
+The core at the pinned commit in `tools/key-check.sh` has `mass-assignment` in the class list its loader reads, so
+the whole key loads (6 bugs).
 
 ## Seen, not proven
 
