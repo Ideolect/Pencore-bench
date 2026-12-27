@@ -1,0 +1,24 @@
+{
+  "mark": "Ideolect · Pencore",
+  "schema": "pencore.maintainer-proof.manifest/v1",
+  "set": "web-api-crapi",
+  "bug": "API-001",
+  "date": "2026-12-26",
+  "files": [
+    {
+      "path": "PROOF.md",
+      "sha256": "32be21e6bdf33924ca5ae98bfd2e8939302b722d4a07017f06f4d9b192ab8141",
+      "bytes": 1657
+    },
+    {
+      "path": "answer.json",
+      "sha256": "ff4b2957d1ce9283ae30dc56626b002645aca975d295bae88de68fa686e7e73f",
+      "bytes": 457
+    },
+    {
+      "path": "proof.sh",
+      "sha256": "efbac1bace0c38e5eb03d1db601a96f33242b255985584b5264fa8850a6e9d24",
+      "bytes": 651
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "pencore.scoreboard.records/v1",
+  "mark": "Ideolect · Pencore",
+  "stats": {
+    "reported": 0,
+    "answered": 0,
+    "published": 0
+  },
+  "records": [],
+  "not_run": "NOT RUN: no person has reported a bug and no maintainer has confirmed one"
+}

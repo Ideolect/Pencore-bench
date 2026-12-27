@@ -1,0 +1,27 @@
+<!-- Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>Pencore bench · public scoreboard</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header>
+  <p class="eyebrow">Pencore bench</p>
+  <h1>Public scoreboard</h1>
+  <p class="lede">Measured recall, precision, cost and time. Every number comes from a bench run; a bad number stays on the page.</p>
+</header>
+<main id="app">
+  <noscript>This page needs JavaScript to render the committed run data. The same data is in <a href="scoreboard.json">scoreboard.json</a>.</noscript>
+</main>
+<footer>
+  <p>Pencore runs on isolated copies only. A person chooses the projects, reads each proof and decides what to send. Pencore never contacts a maintainer and never asks for a CVE number.</p>
+  <p><a href="scoreboard.json">scoreboard.json</a> · <a href="manifest.json">manifest.json</a> · rebuild with <code>./rebuild.sh</code></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
