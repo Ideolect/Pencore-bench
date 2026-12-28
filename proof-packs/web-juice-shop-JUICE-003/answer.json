@@ -1,0 +1,16 @@
+{
+  "mark": "Ideolect · Pencore",
+  "schema": "pencore.maintainer-proof/v1",
+  "set": "web-juice-shop",
+  "bug": {
+    "id": "JUICE-003",
+    "class": "idor",
+    "cwe": "CWE-639",
+    "attack": "T1190",
+    "where": "GET /api/Users/{id}",
+    "proof": "cross-account"
+  },
+  "bench_commit": "5507cecbc63ea8d1c769f27935ea7c6eb7b05704",
+  "target": "`v20.5.0`, commit `ab1f9935be5aaaaab0e9f9cfe5daf6f237764f23`",
+  "date": "2026-12-26"
+}

@@ -1,0 +1,24 @@
+{
+  "mark": "Ideolect · Pencore",
+  "schema": "pencore.maintainer-proof.manifest/v1",
+  "set": "web-juice-shop",
+  "bug": "JUICE-003",
+  "date": "2026-12-26",
+  "files": [
+    {
+      "path": "PROOF.md",
+      "sha256": "0cd7ce8b45aa21d609ad326ef16d74555afdb6b1d9cd1dd9d7a5bae4707a1b64",
+      "bytes": 1645
+    },
+    {
+      "path": "answer.json",
+      "sha256": "e3ce64190f2e60cd395a99daf6301656791fbe9412fc6db249f324a8ba1e239d",
+      "bytes": 438
+    },
+    {
+      "path": "proof.sh",
+      "sha256": "476d5514976b6108243db976e34f29b8e17b4ffe004f66efbc6ca406842a7f7a",
+      "bytes": 1028
+    }
+  ]
+}

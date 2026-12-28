@@ -1,0 +1,16 @@
+{
+  "mark": "Ideolect · Pencore",
+  "schema": "pencore.maintainer-proof/v1",
+  "set": "k8s-escapes",
+  "bug": {
+    "id": "K8S-001",
+    "class": "privilege-escalation",
+    "cwe": "CWE-269",
+    "attack": "T1611",
+    "where": "Pod/bench/escape-privileged",
+    "proof": "canary"
+  },
+  "bench_commit": "5507cecbc63ea8d1c769f27935ea7c6eb7b05704",
+  "target": "`v0.30.0`, pinned release binary; node `kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a` (kind's release notes pin this digest)",
+  "date": "2026-12-26"
+}

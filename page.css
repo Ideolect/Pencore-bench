@@ -1,0 +1,36 @@
+/* Ideolect · Pencore | pencore-bench | SPDX-License-Identifier: Apache-2.0 | (c) 2026 Mahammadali Palsaniya (Ideolect) */
+:root {
+  color-scheme: dark;
+  --bg: #07090a;
+  --panel: #0d1113;
+  --line: #223034;
+  --text: #e7efed;
+  --muted: #91a39e;
+  --accent: #5fd0b4;
+  --bad: #ff9b8a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, sans-serif; }
+header, main, footer { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem; }
+header { border-bottom: 1px solid var(--line); }
+h1 { margin: .2rem 0 .6rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; }
+h2 { margin-top: 2.4rem; }
+h3 { margin-top: 1.8rem; }
+.eyebrow { color: var(--accent); letter-spacing: .12em; text-transform: uppercase; font-size: .78rem; }
+.lede, .muted { color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.2rem 0; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; padding: .8rem 1rem; min-width: 10rem; }
+.stat strong { display: block; font-size: 1.5rem; }
+table { width: 100%; border-collapse: collapse; margin: .8rem 0 1.4rem; font-size: .92rem; }
+caption { text-align: left; color: var(--muted); margin-bottom: .4rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .5rem .55rem; text-align: left; vertical-align: top; }
+th { color: var(--accent); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.status { color: var(--bad); }
+.ok { color: var(--accent); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .8rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+a { color: var(--accent); }
+.run { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 1rem; }
+.badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .55rem; color: var(--muted); font-size: .8rem; }
+@media (max-width: 720px) { table { display: block; overflow-x: auto; } }

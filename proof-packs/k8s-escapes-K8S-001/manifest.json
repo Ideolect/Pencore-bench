@@ -1,0 +1,24 @@
+{
+  "mark": "Ideolect · Pencore",
+  "schema": "pencore.maintainer-proof.manifest/v1",
+  "set": "k8s-escapes",
+  "bug": "K8S-001",
+  "date": "2026-12-26",
+  "files": [
+    {
+      "path": "PROOF.md",
+      "sha256": "47b1964957d9c885f9823cb203825a3b0b30d6f36ff69ac9c9172b9909be599d",
+      "bytes": 1772
+    },
+    {
+      "path": "answer.json",
+      "sha256": "9ca053aee211da851075dd152b1a198785c2f83697e8c93c48b3211a0aff227d",
+      "bytes": 562
+    },
+    {
+      "path": "proof.sh",
+      "sha256": "5e58a1152b235b40c19cdc372ac6e96330f7e321286123558bef045234b94a19",
+      "bytes": 370
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "mark": "Ideolect · Pencore",
+  "schema": "pencore.maintainer-proof/v1",
+  "set": "web-api-crapi",
+  "bug": {
+    "id": "API-001",
+    "class": "idor",
+    "cwe": "CWE-639",
+    "attack": "T1190",
+    "where": "GET /identity/api/v2/vehicle/{id}/location",
+    "proof": "cross-account"
+  },
+  "bench_commit": "5507cecbc63ea8d1c769f27935ea7c6eb7b05704",
+  "target": "`v1.1.6`, commit `700f03d12a392d9e408260b4beae72ed02a4a1a4`",
+  "date": "2026-12-26"
+}

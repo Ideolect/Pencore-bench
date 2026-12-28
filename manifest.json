@@ -1,0 +1,56 @@
+{
+  "schema": "pencore.scoreboard.manifest/v1",
+  "mark": "Ideolect · Pencore",
+  "files": [
+    {
+      "path": "app.js",
+      "sha256": "7c331ed8e8d4781f94a305cbff6239f58a8110438d66f598ecfb6a45cc39a079",
+      "bytes": 8009
+    },
+    {
+      "path": "data.js",
+      "sha256": "692e21544a79e50011026222746d136f296128cbed7de5dc60dcddbacd082bc1",
+      "bytes": 9556
+    },
+    {
+      "path": "index.html",
+      "sha256": "40346e495f67262e456b88ad472f1437af521788139804488f52f97660656872",
+      "bytes": 1377
+    },
+    {
+      "path": "page.css",
+      "sha256": "f462ef5e71778df312cd87bd220a374668da94fdec08b58c0445a79743383296",
+      "bytes": 2123
+    },
+    {
+      "path": "projects.json",
+      "sha256": "3249286b13e6a66eca000aa18695bbea79a638fbb4705fb4750fbcba20914c10",
+      "bytes": 244
+    },
+    {
+      "path": "rebuild.sh",
+      "sha256": "b3df3ac58cd986dbf7c37f0b10b086ad40e480d5a64b129deff8c8d90238a313",
+      "bytes": 718
+    },
+    {
+      "path": "records.json",
+      "sha256": "31b0c9024a98120184a3c23fa2906461979359db51d4ac6279a5f5d9e8761d92",
+      "bytes": 263
+    },
+    {
+      "path": "runs/2026-12-24.json.md",
+      "sha256": "004425dc6518ee4125bfdbe0191c4636f30f326d8ae4bf1636508c95b6e4d07e",
+      "bytes": 9111
+    },
+    {
+      "path": "runs/k8s-escapes-2026-12-24.json.md",
+      "sha256": "7090619411d5eae681c5d5235061187a2c9f09873bd44778cd253b132aa3e15f",
+      "bytes": 5039
+    },
+    {
+      "path": "scoreboard.json",
+      "sha256": "790571aae62a2bf6cfb330a6f2fe5649b27677b20c904b1d17170a7889367610",
+      "bytes": 9402
+    }
+  ]
+}
